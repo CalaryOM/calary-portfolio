@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, Mail, Phone, Send, Twitter, Linkedin, Instagram, Dribbble } from 'lucide-react';
 import { toast } from 'sonner';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -42,11 +43,25 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      await emailjs.send(
+        'service_zjetaks',
+        '9lqjuwq',
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        'I33hbd3oEPqKwKC25'
+      );
 
-    toast.success('Message sent successfully! I\'ll get back to you soon.');
-    setFormData({ name: '', email: '', subject: '', message: '' });
+      toast.success('Message sent! I\'ll get back to you soon.');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch {
+      toast.error('Something went wrong. Please try again.');
+    }
+
     setIsSubmitting(false);
   };
 
@@ -59,8 +74,8 @@ const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'calary@proton.me',
-      href: 'mailto:calary@proton.me',
+      value: 'calaryom@gmail.com',
+      href: 'mailto:calaryom@gmail.com',
     },
     {
       icon: Phone,
@@ -91,7 +106,6 @@ const Contact = () => {
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
             {/* Left Column - Contact Info */}
             <div className="space-y-10">
-              {/* Headline */}
               <div className="space-y-4">
                 <h2 
                   className={`font-display text-4xl sm:text-5xl lg:text-6xl text-white transition-all duration-700 ${
@@ -110,7 +124,6 @@ const Contact = () => {
                 </p>
               </div>
 
-              {/* Contact Details */}
               <div className="space-y-6">
                 {contactInfo.map((item, index) => (
                   <div
@@ -140,7 +153,6 @@ const Contact = () => {
                 ))}
               </div>
 
-              {/* Social Links */}
               <div 
                 className={`transition-all duration-700 ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -150,7 +162,7 @@ const Contact = () => {
                 <p className="text-sm text-gray-500 mb-4">Follow Me</p>
                 <div className="flex gap-4">
                   {socialLinks.map((social) => (
-                    <a
+                    
                       key={social.label}
                       href={social.href}
                       className="w-12 h-12 rounded-lg border border-gray-700 flex items-center justify-center text-gray-400 hover:border-red-500 hover:text-red-500 hover:scale-110 transition-all duration-300"
@@ -171,7 +183,6 @@ const Contact = () => {
               style={{ transitionDelay: '400ms' }}
             >
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Name & Email Row */}
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm text-gray-400">
@@ -205,7 +216,6 @@ const Contact = () => {
                   </div>
                 </div>
 
-                {/* Subject */}
                 <div className="space-y-2">
                   <label htmlFor="subject" className="text-sm text-gray-400">
                     Subject
@@ -222,7 +232,6 @@ const Contact = () => {
                   />
                 </div>
 
-                {/* Message */}
                 <div className="space-y-2">
                   <label htmlFor="message" className="text-sm text-gray-400">
                     Message
@@ -239,7 +248,6 @@ const Contact = () => {
                   />
                 </div>
 
-                {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={isSubmitting}

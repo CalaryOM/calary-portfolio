@@ -5,11 +5,12 @@ interface ProjectCardProps {
   image: string;
   title: string;
   category: string;
+  link?: string;
   index: number;
   isVisible: boolean;
 }
 
-const ProjectCard = ({ image, title, category, index, isVisible }: ProjectCardProps) => {
+const ProjectCard = ({ image, title, category, link, index, isVisible }: ProjectCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const heights = [
@@ -74,9 +75,11 @@ const ProjectCard = ({ image, title, category, index, isVisible }: ProjectCardPr
           className={`flex items-center gap-2 mt-4 text-white/80 hover:text-red-500 transition-all duration-500 ${
             isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
+          onClick={() => link && window.open(link, '_blank')}
+          style={{ cursor: link ? 'pointer' : 'default' }}
         >
-          <span className="text-sm font-medium">View Project</span>
-          <ExternalLink size={16} />
+          <span className="text-sm font-medium">{link ? 'View Project' : 'Coming Soon'}</span>
+          {link && <ExternalLink size={16} />}
         </div>
       </div>
 
@@ -114,15 +117,17 @@ const Portfolio = () => {
 
   const projects = [
     {
-      image: '/RurallinkAI.jpg.jpg',
+      image: '/RurallinkAI.jpg',
       title: 'RuralLink AI',
-      category: 'Web Design & Social Media',
+      category: 'Brand Identity',
+      link: 'https://rurallink.africa/',
     },
     {
-  image: '/portfolio-2.jpg',
-  title: 'Activate Action',
-  category: 'Web Design & Social Media',
-},
+      image: '/portfolio-2.jpg',
+      title: 'Activate Action',
+      category: 'Web Design & Social Media',
+      link: 'https://activateaction.org',
+    },
     {
       image: '/portfolio-3.jpg',
       title: 'SecureFlow',
@@ -144,10 +149,10 @@ const Portfolio = () => {
       category: 'Security Audit',
     },
     {
-  image: '/AbideandLive-2.jpg.png',
-  title: 'Abide and Live',
-  category: 'Brand Kit Design',
-},
+      image: '/AbideandLive-2.jpg',
+      title: 'Abide and Live',
+      category: 'Brand Kit Design',
+    },
   ];
 
   return (
@@ -163,7 +168,6 @@ const Portfolio = () => {
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16 lg:mb-20">
-            {/* Eyebrow */}
             <p 
               className={`text-red-500 font-medium tracking-[0.2em] uppercase text-sm mb-4 transition-all duration-700 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -172,7 +176,6 @@ const Portfolio = () => {
               My Work
             </p>
 
-            {/* Headline */}
             <h2 
               className={`font-display text-4xl sm:text-5xl lg:text-6xl text-white mb-6 transition-all duration-700 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -182,7 +185,6 @@ const Portfolio = () => {
               Featured <span className="text-red-500">Projects</span>
             </h2>
 
-            {/* Description */}
             <p 
               className={`text-gray-400 max-w-2xl mx-auto transition-all duration-700 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -193,7 +195,7 @@ const Portfolio = () => {
             </p>
           </div>
 
-          {/* Projects Grid - Masonry Style */}
+          {/* Projects Grid */}
           <div className="grid md:grid-cols-2 gap-6">
             {projects.map((project, index) => (
               <ProjectCard

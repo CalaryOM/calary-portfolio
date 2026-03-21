@@ -117,7 +117,7 @@ const Portfolio = () => {
 
   const projects = [
     {
-      image: '/RurallinkAI.jpg',
+      image: '/RurallinkAI.jpg.jpg',
       title: 'RuralLink AI',
       category: 'Brand Identity',
       link: 'https://rurallink.africa/',
@@ -149,7 +149,7 @@ const Portfolio = () => {
       category: 'Security Audit',
     },
     {
-      image: '/AbideandLive-2.jpg',
+      image: '/AbideandLive-2.jpg.png',
       title: 'Abide and Live',
       category: 'Brand Kit Design',
     },
